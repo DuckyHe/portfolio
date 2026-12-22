@@ -4,10 +4,11 @@
   --bg2:     #efe8dc;
   --bg3:     #e8dfd0;
   --border:  #d8cdb8;
-  --accent:  #b08544;
+  --accent:  #7d5a20;
   --text:    #2e2820;
-  --muted:   #8a7d68;
-  --muted2:  #b3a48a;
+  --muted:   #665b48;
+  --muted2:  #6f644f;
+  --num:     #8a7d64;
 }
 
 /* ===== RESET ===== */
@@ -27,34 +28,6 @@ body {
   font-family: 'DM Mono', monospace;
   font-size: 14px;
   line-height: 1.7;
-  cursor: none;
-}
-
-/* ===== CUSTOM CURSOR ===== */
-.cursor {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.15s ease;
-}
-
-.cursor-ring {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(176, 133, 68, 0.5);
-  border-radius: 50%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9998;
-  transition: transform 0.35s ease, width 0.2s, height 0.2s;
 }
 
 /* ===== NAV ===== */
@@ -68,9 +41,8 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 20px 60px;
-  background: rgba(150, 112, 47, 0.92);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid #7d5d27;
+  background: #7d5a20;
+  border-bottom: 1px solid #64471a;
 }
 
 .nav-logo {
@@ -210,7 +182,7 @@ nav {
   text-transform: uppercase;
   text-decoration: none;
   border: none;
-  cursor: none;
+  cursor: pointer;
   transition: all 0.2s;
   display: inline-flex;
   align-items: center;
@@ -224,7 +196,7 @@ nav {
 }
 
 .btn-primary:hover {
-  background: #96702f;
+  background: #64471a;
   transform: translateY(-2px);
 }
 
@@ -443,7 +415,7 @@ section {
   font-family: 'Syne', sans-serif;
   font-weight: 800;
   font-size: 48px;
-  color: var(--border);
+  color: var(--num);
   line-height: 1;
   user-select: none;
   transition: color 0.2s;
@@ -593,7 +565,7 @@ section {
   font-family: 'Syne', sans-serif;
   font-weight: 800;
   font-size: 28px;
-  color: var(--border);
+  color: var(--num);
 }
 
 /* ===== CONTACT ===== */
@@ -653,7 +625,7 @@ footer {
 
 /* ===== MODAL CEREMH ===== */
 .project-clickable {
-  cursor: none;
+  cursor: pointer;
 }
 
 .project-hint {
@@ -662,7 +634,7 @@ footer {
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--accent);
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .modal-overlay {
@@ -713,7 +685,7 @@ footer {
   background: var(--bg2);
   color: var(--text);
   font-size: 16px;
-  cursor: none;
+  cursor: pointer;
   transition: all 0.2s;
   border-radius: 2px;
 }
@@ -767,7 +739,7 @@ footer {
 .shot img {
   width: 100%;
   display: block;
-  cursor: none;
+  cursor: pointer;
   transition: transform 0.4s ease;
 }
 
@@ -835,14 +807,11 @@ footer {
   max-width: 95%;
   max-height: 92vh;
   border: 2px solid var(--accent);
-  cursor: none;
+  cursor: pointer;
 }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-  body           { cursor: auto; }
-  .cursor,
-  .cursor-ring   { display: none; }
   nav            { padding: 16px 24px; }
   section        { padding: 60px 24px; }
   #hero          { padding: 100px 24px 60px; }
@@ -856,12 +825,9 @@ footer {
   .nav-links     { display: none; }
   footer         { flex-direction: column; gap: 8px; text-align: center; }
   .info-value    { font-size: 12px; }
-  .btn           { cursor: pointer; }
 
-  .project-clickable { cursor: pointer; }
+
+
   .modal-box         { padding: 28px 20px; }
   .modal-gallery     { grid-template-columns: 1fr; }
-  .modal-close,
-  .shot img,
-  .lightbox img      { cursor: pointer; }
 }
